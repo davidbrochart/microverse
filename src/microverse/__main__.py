@@ -19,7 +19,7 @@ def build(
 ):
     """Build the Microverse site."""
     environment = Path(environment)
-    version = "0.1.5"
+    version = "0.1.6"
     here = Path(__file__).absolute().parent
     index_html = (here / "index.html").read_text()
     service_worker_js = (here / "service-worker.js").read_text()
@@ -48,9 +48,11 @@ def build(
         subprocess.run(
             [
                 sys.executable, "-m", "pip", "install",
-                "--only-binary=:all:", "--no-deps", "--no-compile",
+                "--platform", "any", "--only-binary=:all:",
+                "--no-deps", "--no-compile",
                 "--target", wheel_dir,
-                "jupyter-shell==0.1.0", "anyshell==0.5.0", "anytext==9.3.0",
+                "jupyter-shell==0.1.0", "anyshell==0.7.0", "anytext==9.5.0",
+                "dulwich==1.2.22",
             ],
             check=True,
         )

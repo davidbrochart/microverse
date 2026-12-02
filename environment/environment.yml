@@ -25,7 +25,7 @@ dependencies:
   - jupyter-collaboration-ui >=2.4.1
   - jupyter-docprovider >=2.4.1
   # to be removed when jupyter-shell is on conda-forge:
-  - anyio >=4.11,<5
+  - anyio >=4.15,<5
   - jupyverse-auth >=0.2,<0.3
   - jupyverse-terminals >=0.2,<0.3
   - libghostty-py >=0.3.1,<0.4
@@ -36,6 +36,7 @@ dependencies:
   - mdit-py-plugins
   - platformdirs
   - sniffio
+  - urllib3 >=2.2.2,<3
   #
 
   # kernel dependencies:
