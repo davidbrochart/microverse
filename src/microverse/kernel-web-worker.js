@@ -22,7 +22,15 @@ const startKernel = async (kernel_id) => {
   pyjs.exec(`import os; os.chdir("/contents")`);
   task = pyjs.exec(`
 import pyjs
+import anyio
 from asyncio import Event, create_task
+
+async def sleep_forever():
+    # PyJS uses JavaScript timers, where an infinite delay fires immediately.
+    await Event().wait()
+
+anyio.sleep_forever = sleep_forever
+
 from fps_akernel_task.akernel_task import AKernelTask  # FIXME: support other kernels
 
 kernel_id = "${kernel_id}"

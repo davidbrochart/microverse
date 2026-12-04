@@ -1,6 +1,7 @@
 importScripts("pyjs_runtime_browser.js");
 
 var pyjs;
+var dispatchKernelMessage;
 var baseUrl = '';
 
 const startServer = async () => {
@@ -20,6 +21,7 @@ const startServer = async () => {
   );
   pyjs.exec(`import os; os.chdir("/contents")`);
   pyjs.exec(`MAIN`);
+  dispatchKernelMessage = pyjs.exec_eval("dispatch_kernel_message");
   pyjs.exec_eval(`main_task = create_task(main('${baseUrl}')); main_task`);
   const serverReady = pyjs.exec_eval(`task = create_task(wait_server_ready()); task`);
   await serverReady;
@@ -205,7 +207,11 @@ addEventListener("message", (event) => {
         })(),
       );
       break;
-    default:
-      kernel_callbacks[request.kernel_id](request);
+    default: {
+      const callback = kernel_callbacks[request.kernel_id];
+      if (callback) {
+        event.waitUntil(dispatchKernelMessage.py_call(callback, request));
+      }
+    }
   }
 });

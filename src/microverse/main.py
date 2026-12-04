@@ -34,6 +34,15 @@ server_ready = Event()
 async def wait_server_ready():
     await server_ready.wait()
 
+
+def dispatch_kernel_message(callback, message):
+    async def dispatch():
+        # AnyIO needs a current asyncio task when the callback starts a send.
+        callback(message)
+
+    return create_task(dispatch())
+
+
 class Client:
     def __init__(self, root_module):
         self._root_module = root_module
@@ -189,6 +198,9 @@ async def main(base_url):
                     },
                     "kernels": {
                         "type": "kernels",
+                        "config": {
+                            "default_kernel": "akernel-task",
+                        },
                     },
                     "lab": {
                         "type": "lab",
